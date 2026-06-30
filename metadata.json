@@ -1,0 +1,17 @@
+{
+  "name": "Migration CRM Pro",
+  "description": "A high-end Migration CRM for managing leads, tracking visa applications, and automating consultant workflows.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ],
+  "resources": {
+    "limits": {
+      "cpu": "1"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "Visa applicant lead profiles",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the lead" },
+        "created": { "type": "string", "format": "date-time", "description": "ISO timestamp when the lead was registered" },
+        "fullName": { "type": "string", "description": "Full name of the applicant" },
+        "phone": { "type": "string", "description": "Phone number of the applicant" },
+        "email": { "type": "string", "description": "Email address of the applicant" },
+        "visaCategory": { "type": "string", "enum": ["Study", "Work", "PR", "Visitor", "Spouse"], "description": "Target visa pathway category" },
+        "ieltsScore": { "type": "number", "description": "Language exam transcript score" },
+        "docStatus": { "type": "number", "description": "Percentage progress of document collection" },
+        "stage": { "type": "string", "enum": ["Intake", "Eligibility Check", "Retained", "Doc Collection", "Submission", "Grant/Refusal"], "description": "Active sales/application lifecycle stage" },
+        "owner": { "type": "string", "description": "Consultant responsible for the lead" },
+        "nextAction": { "type": "string", "description": "Scheduled next date or target for action" },
+        "score": { "type": "number", "description": "Eligibility score calculated out of 10" }
+      },
+      "required": ["id", "created", "fullName", "phone", "email", "visaCategory", "ieltsScore", "docStatus", "stage", "owner", "nextAction", "score"]
+    },
+    "CallLog": {
+      "title": "CallLog",
+      "description": "Call interaction notes and metrics for visa applicants",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the call log" },
+        "leadId": { "type": "string", "description": "Foreign key reference to the associated lead" },
+        "notes": { "type": "string", "description": "Detailed notes about the consulting conversation" },
+        "durationSeconds": { "type": "number", "description": "Duration of the interaction in seconds" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ISO timestamp of the interaction" }
+      },
+      "required": ["id", "leadId", "notes", "durationSeconds", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Storage path for all leads"
+    },
+    "/leads/{leadId}/call_logs/{logId}": {
+      "schema": "CallLog",
+      "description": "Subcollection storing call log interactions for a given lead"
+    }
+  }
+}
